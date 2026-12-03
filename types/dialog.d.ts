@@ -335,15 +335,15 @@ declare class Dialog implements OnDestroy {
      * @param config Extra configuration options.
      * @returns Reference to the newly-opened dialog.
      */
-    open<R = unknown, D = unknown, C = unknown>(component: ComponentType<C>, config?: DialogConfig<D, DialogRef<R, C>>): DialogRef<R, C>;
+    open<R = unknown, D = unknown, C = unknown>(component: ComponentType<C>, config?: Partial<DialogConfig<D, DialogRef<R, C>>>): DialogRef<R, C>;
     /**
      * Opens a modal dialog containing the given template.
      * @param template TemplateRef to instantiate as the dialog content.
      * @param config Extra configuration options.
      * @returns Reference to the newly-opened dialog.
      */
-    open<R = unknown, D = unknown, C = unknown>(template: TemplateRef<C>, config?: DialogConfig<D, DialogRef<R, C>>): DialogRef<R, C>;
-    open<R = unknown, D = unknown, C = unknown>(componentOrTemplateRef: ComponentType<C> | TemplateRef<C>, config?: DialogConfig<D, DialogRef<R, C>>): DialogRef<R, C>;
+    open<R = unknown, D = unknown, C = unknown>(template: TemplateRef<C>, config?: Partial<DialogConfig<D, DialogRef<R, C>>>): DialogRef<R, C>;
+    open<R = unknown, D = unknown, C = unknown>(componentOrTemplateRef: ComponentType<C> | TemplateRef<C>, config?: Partial<DialogConfig<D, DialogRef<R, C>>>): DialogRef<R, C>;
     /**
      * Closes all of the currently-open dialogs.
      */

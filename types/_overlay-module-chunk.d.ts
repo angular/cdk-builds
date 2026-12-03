@@ -300,7 +300,7 @@ declare class OverlayConfig {
      * event or if the event should go to the next overlay in the stack.
      */
     eventPredicate?: (event: Event) => boolean;
-    constructor(config?: OverlayConfig);
+    constructor(config?: Partial<OverlayConfig>);
 }
 
 /** Horizontal dimension of a connection point on the perimeter of the origin or overlay element. */
