@@ -261,6 +261,7 @@ class ConfigurableFocusTrap extends FocusTrap {
     this._focusTrapManager.register(this);
   }
   destroy() {
+    this._enabled = false;
     this._focusTrapManager.deregister(this);
     super.destroy();
   }

@@ -274,7 +274,7 @@ declare const OVERLAY_DEFAULT_CONFIG: InjectionToken<OverlayDefaultConfig>;
  * @param config Configuration applied to the overlay.
  * @returns Reference to the created overlay.
  */
-declare function createOverlayRef(injector: Injector, config?: OverlayConfig): OverlayRef;
+declare function createOverlayRef(injector: Injector, config?: Partial<OverlayConfig>): OverlayRef;
 /**
  * Service to create Overlays. Overlays are dynamically added pieces of floating UI, meant to be
  * used as a low-level building block for other components. Dialogs, tooltips, menus,
@@ -292,7 +292,7 @@ declare class Overlay {
      * @param config Configuration applied to the overlay.
      * @returns Reference to the created overlay.
      */
-    create(config?: OverlayConfig): OverlayRef;
+    create(config?: Partial<OverlayConfig>): OverlayRef;
     /**
      * Gets a position builder that can be used, via fluent API,
      * to construct and configure a position strategy.
