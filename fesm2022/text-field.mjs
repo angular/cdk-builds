@@ -280,6 +280,9 @@ class CdkTextareaAutosize {
     if (this._cachedLineHeight) {
       return;
     }
+    if (!this._textareaElement.parentNode) {
+      return;
+    }
     const textareaClone = this._textareaElement.cloneNode(false);
     const cloneStyles = textareaClone.style;
     textareaClone.rows = 1;
