@@ -1,12 +1,17 @@
-import { FocusTrap, InteractivityChecker } from './_a11y-module-chunk.mjs';
-export { A11yModule, CdkAriaLive, CdkTrapFocus, FocusTrapFactory, HighContrastMode, HighContrastModeDetector, IsFocusableConfig, LIVE_ANNOUNCER_DEFAULT_OPTIONS, LIVE_ANNOUNCER_ELEMENT_TOKEN, LiveAnnouncer } from './_a11y-module-chunk.mjs';
-export { ActiveDescendantKeyManager } from './_activedescendant-key-manager-chunk.mjs';
 import * as i0 from '@angular/core';
-import { inject, DOCUMENT, APP_ID, Service, InjectionToken, NgZone, Injector } from '@angular/core';
+import { inject, DOCUMENT, APP_ID, Service, InjectionToken, NgZone, Injector, ElementRef, Input, Directive, NgModule } from '@angular/core';
+import { CdkMonitorFocus } from './_focus-monitor-chunk.mjs';
+export { FOCUS_MONITOR_DEFAULT_OPTIONS, FocusMonitor, FocusMonitorDetectionMode, INPUT_MODALITY_DETECTOR_DEFAULT_OPTIONS, INPUT_MODALITY_DETECTOR_OPTIONS, InputModalityDetector } from './_focus-monitor-chunk.mjs';
+import { FocusTrap, InteractivityChecker, CdkTrapFocus } from './_focus-trap-chunk.mjs';
+export { FocusTrapFactory, IsFocusableConfig } from './_focus-trap-chunk.mjs';
+import { BreakpointObserver } from './_breakpoints-observer-chunk.mjs';
 import { Platform } from './_platform-chunk.mjs';
+import { DomSanitizer } from '@angular/platform-browser';
+import { ContentObserver } from './observers.mjs';
+import { _setInnerHtml } from './private.mjs';
 import { _CdkPrivateStyleLoader } from './_style-loader-chunk.mjs';
-import { _VisuallyHiddenLoader } from './private.mjs';
-export { CdkMonitorFocus, FOCUS_MONITOR_DEFAULT_OPTIONS, FocusMonitor, FocusMonitorDetectionMode, INPUT_MODALITY_DETECTOR_DEFAULT_OPTIONS, INPUT_MODALITY_DETECTOR_OPTIONS, InputModalityDetector } from './_focus-monitor-chunk.mjs';
+import { _VisuallyHiddenLoader } from './_visually-hidden-chunk.mjs';
+export { ActiveDescendantKeyManager } from './_activedescendant-key-manager-chunk.mjs';
 export { FocusKeyManager } from './_focus-key-manager-chunk.mjs';
 export { ListKeyManager } from './_list-key-manager-chunk.mjs';
 import { Subject } from 'rxjs';
@@ -14,16 +19,14 @@ import { TREE_KEY_MANAGER } from './_tree-key-manager-chunk.mjs';
 export { TreeKeyManager } from './_tree-key-manager-chunk.mjs';
 export { _IdGenerator } from './_id-generator-chunk.mjs';
 export { isFakeMousedownFromScreenReader, isFakeTouchstartFromScreenReader } from './_fake-event-detection-chunk.mjs';
-import './_shadow-dom-chunk.mjs';
-import './_breakpoints-observer-chunk.mjs';
 import 'rxjs/operators';
-import './_array-chunk.mjs';
-import '@angular/platform-browser';
-import './observers.mjs';
-import './_element-chunk.mjs';
-import '@angular/common';
 import './_keycodes-chunk.mjs';
+import './_shadow-dom-chunk.mjs';
 import './_passive-listeners-chunk.mjs';
+import './_element-chunk.mjs';
+import './_array-chunk.mjs';
+import '@angular/common';
+import './_number-property-chunk.mjs';
 import './_typeahead-chunk.mjs';
 import './keycodes.mjs';
 import './coercion-private.mjs';
@@ -399,5 +402,347 @@ i0.ɵɵngDeclareClassMetadata({
   ctorParameters: () => []
 });
 
-export { AriaDescriber, ConfigurableFocusTrap, ConfigurableFocusTrapFactory, EventListenerFocusTrapInertStrategy, FOCUS_TRAP_INERT_STRATEGY, FocusTrap, InteractivityChecker, NOOP_TREE_KEY_MANAGER_FACTORY_PROVIDER, NoopTreeKeyManager, TREE_KEY_MANAGER, addAriaReferencedId, getAriaReferenceIds, removeAriaReferencedId };
+const LIVE_ANNOUNCER_ELEMENT_TOKEN = new InjectionToken('liveAnnouncerElement', {
+  providedIn: 'root',
+  factory: () => null
+});
+const LIVE_ANNOUNCER_DEFAULT_OPTIONS = new InjectionToken('LIVE_ANNOUNCER_DEFAULT_OPTIONS');
+
+let uniqueIds = 0;
+class LiveAnnouncer {
+  _ngZone = inject(NgZone);
+  _defaultOptions = inject(LIVE_ANNOUNCER_DEFAULT_OPTIONS, {
+    optional: true
+  });
+  _liveElement;
+  _document = inject(DOCUMENT);
+  _sanitizer = inject(DomSanitizer);
+  _previousTimeout;
+  _currentPromise;
+  _currentResolve;
+  constructor() {
+    const elementToken = inject(LIVE_ANNOUNCER_ELEMENT_TOKEN, {
+      optional: true
+    });
+    this._liveElement = elementToken || this._createLiveElement();
+  }
+  announce(message, ...args) {
+    const defaultOptions = this._defaultOptions;
+    let politeness;
+    let duration;
+    if (args.length === 1 && typeof args[0] === 'number') {
+      duration = args[0];
+    } else {
+      [politeness, duration] = args;
+    }
+    this.clear();
+    clearTimeout(this._previousTimeout);
+    if (!politeness) {
+      politeness = defaultOptions && defaultOptions.politeness ? defaultOptions.politeness : 'polite';
+    }
+    if (duration == null && defaultOptions) {
+      duration = defaultOptions.duration;
+    }
+    this._liveElement.setAttribute('aria-live', politeness);
+    if (this._liveElement.id) {
+      this._exposeAnnouncerToModals(this._liveElement.id);
+    }
+    return this._ngZone.runOutsideAngular(() => {
+      if (!this._currentPromise) {
+        this._currentPromise = new Promise(resolve => this._currentResolve = resolve);
+      }
+      clearTimeout(this._previousTimeout);
+      this._previousTimeout = setTimeout(() => {
+        if (!message || typeof message === 'string') {
+          this._liveElement.textContent = message;
+        } else {
+          _setInnerHtml(this._liveElement, message, this._sanitizer);
+        }
+        if (typeof duration === 'number') {
+          this._previousTimeout = setTimeout(() => this.clear(), duration);
+        }
+        this._currentResolve?.();
+        this._currentPromise = this._currentResolve = undefined;
+      }, 100);
+      return this._currentPromise;
+    });
+  }
+  clear() {
+    if (this._liveElement) {
+      this._liveElement.textContent = '';
+    }
+  }
+  ngOnDestroy() {
+    clearTimeout(this._previousTimeout);
+    this._liveElement?.remove();
+    this._liveElement = null;
+    this._currentResolve?.();
+    this._currentPromise = this._currentResolve = undefined;
+  }
+  _createLiveElement() {
+    const elementClass = 'cdk-live-announcer-element';
+    const previousElements = this._document.getElementsByClassName(elementClass);
+    const liveEl = this._document.createElement('div');
+    for (let i = 0; i < previousElements.length; i++) {
+      previousElements[i].remove();
+    }
+    liveEl.classList.add(elementClass);
+    liveEl.classList.add('cdk-visually-hidden');
+    liveEl.setAttribute('aria-atomic', 'true');
+    liveEl.setAttribute('aria-live', 'polite');
+    liveEl.id = `cdk-live-announcer-${uniqueIds++}`;
+    this._document.body.appendChild(liveEl);
+    return liveEl;
+  }
+  _exposeAnnouncerToModals(id) {
+    const modals = this._document.querySelectorAll('body > .cdk-overlay-container [aria-modal="true"]');
+    for (let i = 0; i < modals.length; i++) {
+      const modal = modals[i];
+      const ariaOwns = modal.getAttribute('aria-owns');
+      if (!ariaOwns) {
+        modal.setAttribute('aria-owns', id);
+      } else if (ariaOwns.indexOf(id) === -1) {
+        modal.setAttribute('aria-owns', ariaOwns + ' ' + id);
+      }
+    }
+  }
+  static ɵfac = i0.ɵɵngDeclareFactory({
+    minVersion: "12.0.0",
+    version: "22.4.0-next.0",
+    ngImport: i0,
+    type: LiveAnnouncer,
+    deps: [],
+    target: i0.ɵɵFactoryTarget.Service
+  });
+  static ɵprov = i0.ɵɵngDeclareService({
+    minVersion: "22.0.0",
+    version: "22.4.0-next.0",
+    ngImport: i0,
+    type: LiveAnnouncer
+  });
+}
+i0.ɵɵngDeclareClassMetadata({
+  minVersion: "12.0.0",
+  version: "22.4.0-next.0",
+  ngImport: i0,
+  type: LiveAnnouncer,
+  decorators: [{
+    type: Service
+  }],
+  ctorParameters: () => []
+});
+class CdkAriaLive {
+  _elementRef = inject(ElementRef);
+  _liveAnnouncer = inject(LiveAnnouncer);
+  _contentObserver = inject(ContentObserver);
+  _ngZone = inject(NgZone);
+  get politeness() {
+    return this._politeness;
+  }
+  set politeness(value) {
+    this._politeness = value === 'off' || value === 'assertive' ? value : 'polite';
+    if (this._politeness === 'off') {
+      if (this._subscription) {
+        this._subscription.unsubscribe();
+        this._subscription = undefined;
+      }
+    } else if (!this._subscription) {
+      this._subscription = this._ngZone.runOutsideAngular(() => {
+        return this._contentObserver.observe(this._elementRef).subscribe(() => {
+          const elementText = this._elementRef.nativeElement.textContent;
+          if (elementText !== this._previousAnnouncedText) {
+            this._liveAnnouncer.announce(elementText, this._politeness, this.duration);
+            this._previousAnnouncedText = elementText;
+          }
+        });
+      });
+    }
+  }
+  _politeness = 'polite';
+  duration;
+  _previousAnnouncedText;
+  _subscription;
+  constructor() {
+    inject(_CdkPrivateStyleLoader).load(_VisuallyHiddenLoader);
+  }
+  ngOnDestroy() {
+    this._subscription?.unsubscribe();
+  }
+  static ɵfac = i0.ɵɵngDeclareFactory({
+    minVersion: "12.0.0",
+    version: "22.4.0-next.0",
+    ngImport: i0,
+    type: CdkAriaLive,
+    deps: [],
+    target: i0.ɵɵFactoryTarget.Directive
+  });
+  static ɵdir = i0.ɵɵngDeclareDirective({
+    minVersion: "14.0.0",
+    version: "22.4.0-next.0",
+    type: CdkAriaLive,
+    isStandalone: true,
+    selector: "[cdkAriaLive]",
+    inputs: {
+      politeness: ["cdkAriaLive", "politeness"],
+      duration: ["cdkAriaLiveDuration", "duration"]
+    },
+    exportAs: ["cdkAriaLive"],
+    ngImport: i0
+  });
+}
+i0.ɵɵngDeclareClassMetadata({
+  minVersion: "12.0.0",
+  version: "22.4.0-next.0",
+  ngImport: i0,
+  type: CdkAriaLive,
+  decorators: [{
+    type: Directive,
+    args: [{
+      selector: '[cdkAriaLive]',
+      exportAs: 'cdkAriaLive'
+    }]
+  }],
+  ctorParameters: () => [],
+  propDecorators: {
+    politeness: [{
+      type: Input,
+      args: ['cdkAriaLive']
+    }],
+    duration: [{
+      type: Input,
+      args: ['cdkAriaLiveDuration']
+    }]
+  }
+});
+
+var HighContrastMode;
+(function (HighContrastMode) {
+  HighContrastMode[HighContrastMode["NONE"] = 0] = "NONE";
+  HighContrastMode[HighContrastMode["BLACK_ON_WHITE"] = 1] = "BLACK_ON_WHITE";
+  HighContrastMode[HighContrastMode["WHITE_ON_BLACK"] = 2] = "WHITE_ON_BLACK";
+})(HighContrastMode || (HighContrastMode = {}));
+const BLACK_ON_WHITE_CSS_CLASS = 'cdk-high-contrast-black-on-white';
+const WHITE_ON_BLACK_CSS_CLASS = 'cdk-high-contrast-white-on-black';
+const HIGH_CONTRAST_MODE_ACTIVE_CSS_CLASS = 'cdk-high-contrast-active';
+class HighContrastModeDetector {
+  _platform = inject(Platform);
+  _hasCheckedHighContrastMode = false;
+  _document = inject(DOCUMENT);
+  _breakpointSubscription;
+  constructor() {
+    this._breakpointSubscription = inject(BreakpointObserver).observe('(forced-colors: active)').subscribe(() => {
+      if (this._hasCheckedHighContrastMode) {
+        this._hasCheckedHighContrastMode = false;
+        this._applyBodyHighContrastModeCssClasses();
+      }
+    });
+  }
+  getHighContrastMode() {
+    if (!this._platform.isBrowser) {
+      return HighContrastMode.NONE;
+    }
+    const testElement = this._document.createElement('div');
+    testElement.style.backgroundColor = 'rgb(1,2,3)';
+    testElement.style.position = 'absolute';
+    this._document.body.appendChild(testElement);
+    const documentWindow = this._document.defaultView || window;
+    const computedStyle = documentWindow && documentWindow.getComputedStyle ? documentWindow.getComputedStyle(testElement) : null;
+    const computedColor = (computedStyle && computedStyle.backgroundColor || '').replace(/ /g, '');
+    testElement.remove();
+    switch (computedColor) {
+      case 'rgb(0,0,0)':
+      case 'rgb(45,50,54)':
+      case 'rgb(32,32,32)':
+        return HighContrastMode.WHITE_ON_BLACK;
+      case 'rgb(255,255,255)':
+      case 'rgb(255,250,239)':
+        return HighContrastMode.BLACK_ON_WHITE;
+    }
+    return HighContrastMode.NONE;
+  }
+  ngOnDestroy() {
+    this._breakpointSubscription.unsubscribe();
+  }
+  _applyBodyHighContrastModeCssClasses() {
+    if (!this._hasCheckedHighContrastMode && this._platform.isBrowser && this._document.body) {
+      const bodyClasses = this._document.body.classList;
+      bodyClasses.remove(HIGH_CONTRAST_MODE_ACTIVE_CSS_CLASS, BLACK_ON_WHITE_CSS_CLASS, WHITE_ON_BLACK_CSS_CLASS);
+      this._hasCheckedHighContrastMode = true;
+      const mode = this.getHighContrastMode();
+      if (mode === HighContrastMode.BLACK_ON_WHITE) {
+        bodyClasses.add(HIGH_CONTRAST_MODE_ACTIVE_CSS_CLASS, BLACK_ON_WHITE_CSS_CLASS);
+      } else if (mode === HighContrastMode.WHITE_ON_BLACK) {
+        bodyClasses.add(HIGH_CONTRAST_MODE_ACTIVE_CSS_CLASS, WHITE_ON_BLACK_CSS_CLASS);
+      }
+    }
+  }
+  static ɵfac = i0.ɵɵngDeclareFactory({
+    minVersion: "12.0.0",
+    version: "22.4.0-next.0",
+    ngImport: i0,
+    type: HighContrastModeDetector,
+    deps: [],
+    target: i0.ɵɵFactoryTarget.Service
+  });
+  static ɵprov = i0.ɵɵngDeclareService({
+    minVersion: "22.0.0",
+    version: "22.4.0-next.0",
+    ngImport: i0,
+    type: HighContrastModeDetector
+  });
+}
+i0.ɵɵngDeclareClassMetadata({
+  minVersion: "12.0.0",
+  version: "22.4.0-next.0",
+  ngImport: i0,
+  type: HighContrastModeDetector,
+  decorators: [{
+    type: Service
+  }],
+  ctorParameters: () => []
+});
+
+class A11yModule {
+  constructor() {
+    inject(HighContrastModeDetector)._applyBodyHighContrastModeCssClasses();
+  }
+  static ɵfac = i0.ɵɵngDeclareFactory({
+    minVersion: "12.0.0",
+    version: "22.4.0-next.0",
+    ngImport: i0,
+    type: A11yModule,
+    deps: [],
+    target: i0.ɵɵFactoryTarget.NgModule
+  });
+  static ɵmod = i0.ɵɵngDeclareNgModule({
+    minVersion: "14.0.0",
+    version: "22.4.0-next.0",
+    ngImport: i0,
+    type: A11yModule,
+    imports: [CdkAriaLive, CdkTrapFocus, CdkMonitorFocus],
+    exports: [CdkAriaLive, CdkTrapFocus, CdkMonitorFocus]
+  });
+  static ɵinj = i0.ɵɵngDeclareInjector({
+    minVersion: "12.0.0",
+    version: "22.4.0-next.0",
+    ngImport: i0,
+    type: A11yModule
+  });
+}
+i0.ɵɵngDeclareClassMetadata({
+  minVersion: "12.0.0",
+  version: "22.4.0-next.0",
+  ngImport: i0,
+  type: A11yModule,
+  decorators: [{
+    type: NgModule,
+    args: [{
+      imports: [CdkAriaLive, CdkTrapFocus, CdkMonitorFocus],
+      exports: [CdkAriaLive, CdkTrapFocus, CdkMonitorFocus]
+    }]
+  }],
+  ctorParameters: () => []
+});
+
+export { A11yModule, AriaDescriber, CdkAriaLive, CdkMonitorFocus, CdkTrapFocus, ConfigurableFocusTrap, ConfigurableFocusTrapFactory, EventListenerFocusTrapInertStrategy, FOCUS_TRAP_INERT_STRATEGY, FocusTrap, HighContrastMode, HighContrastModeDetector, InteractivityChecker, LIVE_ANNOUNCER_DEFAULT_OPTIONS, LIVE_ANNOUNCER_ELEMENT_TOKEN, LiveAnnouncer, NOOP_TREE_KEY_MANAGER_FACTORY_PROVIDER, NoopTreeKeyManager, TREE_KEY_MANAGER, addAriaReferencedId, getAriaReferenceIds, removeAriaReferencedId };
 //# sourceMappingURL=a11y.mjs.map

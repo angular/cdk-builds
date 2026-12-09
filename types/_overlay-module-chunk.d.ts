@@ -1,11 +1,10 @@
 import * as i0 from '@angular/core';
 import { OnDestroy, NgZone, EnvironmentInjector, Renderer2, ComponentRef, EmbeddedViewRef, ElementRef, Injector, OnChanges, EventEmitter, SimpleChanges, InjectionToken } from '@angular/core';
-import { Direction, Directionality, BidiModule } from './_bidi-module-chunk.js';
-import { PortalOutlet, ComponentPortal, TemplatePortal, PortalModule } from './_portal-directives-chunk.js';
-import { ScrollDispatcherTarget, ScrollingModule } from './_scrolling-module-chunk.js';
+import { ViewportRuler, ScrollDispatcherTarget, ScrollingModule } from './scrolling.js';
+import { Direction, Directionality } from './_directionality-chunk.js';
 import { Location } from '@angular/common';
 import { Subject, Observable } from 'rxjs';
-import { ViewportRuler } from './scrolling.js';
+import { PortalOutlet, ComponentPortal, TemplatePortal } from './_portal-chunk.js';
 import { Platform } from './_platform-chunk.js';
 import { _CdkPrivateStyleLoader } from './_style-loader-chunk.js';
 
@@ -911,7 +910,7 @@ declare class CdkConnectedOverlay implements OnDestroy, OnChanges {
 
 declare class OverlayModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<OverlayModule, never>;
-    static ɵmod: i0.ɵɵNgModuleDeclaration<OverlayModule, never, [typeof BidiModule, typeof PortalModule, typeof ScrollingModule, typeof CdkConnectedOverlay, typeof CdkOverlayOrigin], [typeof CdkConnectedOverlay, typeof CdkOverlayOrigin, typeof ScrollingModule]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<OverlayModule, never, [typeof ScrollingModule, typeof CdkConnectedOverlay, typeof CdkOverlayOrigin], [typeof CdkConnectedOverlay, typeof CdkOverlayOrigin, typeof ScrollingModule]>;
     static ɵinj: i0.ɵɵInjectorDeclaration<OverlayModule>;
 }
 

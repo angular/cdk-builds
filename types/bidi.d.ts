@@ -1,5 +1,6 @@
-export { BidiModule, Dir, Direction, Directionality } from './_bidi-module-chunk.js';
+export { Direction, Directionality } from './_directionality-chunk.js';
 import { InjectionToken } from '@angular/core';
+export { BidiModule, Dir } from './_bidi-module-chunk.js';
 
 /**
  * Injection token used to inject the document into Directionality.

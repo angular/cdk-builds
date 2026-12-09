@@ -5,12 +5,11 @@ export { FocusKeyManager, FocusableOption } from './_focus-key-manager-chunk.js'
 export { ListKeyManager, ListKeyManagerModifierKey, ListKeyManagerOption } from './_list-key-manager-chunk.js';
 import { Subject, Observable } from 'rxjs';
 import { TreeKeyManagerItem, TreeKeyManagerStrategy, TreeKeyManagerFactory, TreeKeyManagerOptions } from './_tree-key-manager-strategy-chunk.js';
-import { FocusTrap, InteractivityChecker } from './_a11y-module-chunk.js';
-export { A11yModule, AriaLivePoliteness, CdkAriaLive, CdkTrapFocus, FocusTrapFactory, IsFocusableConfig, LIVE_ANNOUNCER_DEFAULT_OPTIONS, LIVE_ANNOUNCER_ELEMENT_TOKEN, LiveAnnouncer, LiveAnnouncerDefaultOptions, LiveAnnouncerMessage } from './_a11y-module-chunk.js';
-export { CdkMonitorFocus, FOCUS_MONITOR_DEFAULT_OPTIONS, FocusMonitor, FocusMonitorDetectionMode, FocusMonitorOptions, FocusOptions, FocusOrigin } from './_focus-monitor-chunk.js';
-import './observers.js';
-import './_number-property-chunk.js';
-import '@angular/platform-browser';
+import { FocusTrap, InteractivityChecker, CdkTrapFocus } from './_focus-trap-chunk.js';
+export { FocusTrapFactory, IsFocusableConfig } from './_focus-trap-chunk.js';
+import { SafeHtml } from '@angular/platform-browser';
+import { CdkMonitorFocus } from './_focus-monitor-chunk.js';
+export { FOCUS_MONITOR_DEFAULT_OPTIONS, FocusMonitor, FocusMonitorDetectionMode, FocusMonitorOptions, FocusOptions, FocusOrigin } from './_focus-monitor-chunk.js';
 
 /**
  * Interface used to register message elements and keep a count of how many registrations have
@@ -442,10 +441,114 @@ declare class InputModalityDetector implements OnDestroy {
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
+/** Possible politeness levels. */
+type AriaLivePoliteness = 'off' | 'polite' | 'assertive';
+declare const LIVE_ANNOUNCER_ELEMENT_TOKEN: InjectionToken<HTMLElement | null>;
+/** Object that can be used to configure the default options for the LiveAnnouncer. */
+interface LiveAnnouncerDefaultOptions {
+    /** Default politeness for the announcements. */
+    politeness?: AriaLivePoliteness;
+    /** Default duration for the announcement messages. */
+    duration?: number;
+}
+/** Injection token that can be used to configure the default options for the LiveAnnouncer. */
+declare const LIVE_ANNOUNCER_DEFAULT_OPTIONS: InjectionToken<LiveAnnouncerDefaultOptions>;
+
+/** Possible types for a message that can be announced by the `LiveAnnouncer`. */
+type LiveAnnouncerMessage = string | SafeHtml;
+declare class LiveAnnouncer implements OnDestroy {
+    private _ngZone;
+    private _defaultOptions;
+    private _liveElement;
+    private _document;
+    private _sanitizer;
+    private _previousTimeout;
+    private _currentPromise;
+    private _currentResolve;
+    constructor();
+    /**
+     * Announces a message to screen readers.
+     * @param message Message to be announced to the screen reader.
+     * @returns Promise that will be resolved when the message is added to the DOM.
+     */
+    announce(message: LiveAnnouncerMessage): Promise<void>;
+    /**
+     * Announces a message to screen readers.
+     * @param message Message to be announced to the screen reader.
+     * @param politeness The politeness of the announcer element.
+     * @returns Promise that will be resolved when the message is added to the DOM.
+     */
+    announce(message: LiveAnnouncerMessage, politeness?: AriaLivePoliteness): Promise<void>;
+    /**
+     * Announces a message to screen readers.
+     * @param message Message to be announced to the screen reader.
+     * @param duration Time in milliseconds after which to clear out the announcer element. Note
+     *   that this takes effect after the message has been added to the DOM, which can be up to
+     *   100ms after `announce` has been called.
+     * @returns Promise that will be resolved when the message is added to the DOM.
+     */
+    announce(message: LiveAnnouncerMessage, duration?: number): Promise<void>;
+    /**
+     * Announces a message to screen readers.
+     * @param message Message to be announced to the screen reader.
+     * @param politeness The politeness of the announcer element.
+     * @param duration Time in milliseconds after which to clear out the announcer element. Note
+     *   that this takes effect after the message has been added to the DOM, which can be up to
+     *   100ms after `announce` has been called.
+     * @returns Promise that will be resolved when the message is added to the DOM.
+     */
+    announce(message: LiveAnnouncerMessage, politeness?: AriaLivePoliteness, duration?: number): Promise<void>;
+    /**
+     * Clears the current text from the announcer element. Can be used to prevent
+     * screen readers from reading the text out again while the user is going
+     * through the page landmarks.
+     */
+    clear(): void;
+    ngOnDestroy(): void;
+    private _createLiveElement;
+    /**
+     * Some browsers won't expose the accessibility node of the live announcer element if there is an
+     * `aria-modal` and the live announcer is outside of it. This method works around the issue by
+     * pointing the `aria-owns` of all modals to the live announcer element.
+     */
+    private _exposeAnnouncerToModals;
+    static ɵfac: i0.ɵɵFactoryDeclaration<LiveAnnouncer, never>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
+}
+/**
+ * A directive that works similarly to aria-live, but uses the LiveAnnouncer to ensure compatibility
+ * with a wider range of browsers and screen readers.
+ */
+declare class CdkAriaLive implements OnDestroy {
+    private _elementRef;
+    private _liveAnnouncer;
+    private _contentObserver;
+    private _ngZone;
+    /** The aria-live politeness level to use when announcing messages. */
+    get politeness(): AriaLivePoliteness;
+    set politeness(value: AriaLivePoliteness);
+    private _politeness;
+    /** Time in milliseconds after which to clear out the announcer element. */
+    duration: number;
+    private _previousAnnouncedText?;
+    private _subscription;
+    constructor();
+    ngOnDestroy(): void;
+    static ɵfac: i0.ɵɵFactoryDeclaration<CdkAriaLive, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkAriaLive, "[cdkAriaLive]", ["cdkAriaLive"], { "politeness": { "alias": "cdkAriaLive"; "required": false; }; "duration": { "alias": "cdkAriaLiveDuration"; "required": false; }; }, {}, never, never, true, never>;
+}
+
 /** Gets whether an event could be a faked `mousedown` event dispatched by a screen reader. */
 declare function isFakeMousedownFromScreenReader(event: MouseEvent): boolean;
 /** Gets whether an event could be a faked `touchstart` event dispatched by a screen reader. */
 declare function isFakeTouchstartFromScreenReader(event: TouchEvent): boolean;
+
+declare class A11yModule {
+    constructor();
+    static ɵfac: i0.ɵɵFactoryDeclaration<A11yModule, never>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<A11yModule, never, [typeof CdkAriaLive, typeof CdkTrapFocus, typeof CdkMonitorFocus], [typeof CdkAriaLive, typeof CdkTrapFocus, typeof CdkMonitorFocus]>;
+    static ɵinj: i0.ɵɵInjectorDeclaration<A11yModule>;
+}
 
 /** Set of possible high-contrast mode backgrounds. */
 declare enum HighContrastMode {
@@ -497,5 +600,5 @@ declare class _IdGenerator {
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
-export { AriaDescriber, ConfigurableFocusTrap, ConfigurableFocusTrapFactory, EventListenerFocusTrapInertStrategy, FOCUS_TRAP_INERT_STRATEGY, FocusTrap, HighContrastMode, HighContrastModeDetector, INPUT_MODALITY_DETECTOR_DEFAULT_OPTIONS, INPUT_MODALITY_DETECTOR_OPTIONS, InputModalityDetector, InteractivityChecker, NOOP_TREE_KEY_MANAGER_FACTORY_PROVIDER, NoopTreeKeyManager, TREE_KEY_MANAGER, TreeKeyManager, TreeKeyManagerFactory, TreeKeyManagerItem, TreeKeyManagerOptions, TreeKeyManagerStrategy, _IdGenerator, addAriaReferencedId, getAriaReferenceIds, isFakeMousedownFromScreenReader, isFakeTouchstartFromScreenReader, removeAriaReferencedId };
-export type { ConfigurableFocusTrapConfig, FocusTrapInertStrategy, InputModality, InputModalityDetectorOptions, RegisteredMessage };
+export { A11yModule, AriaDescriber, CdkAriaLive, CdkMonitorFocus, CdkTrapFocus, ConfigurableFocusTrap, ConfigurableFocusTrapFactory, EventListenerFocusTrapInertStrategy, FOCUS_TRAP_INERT_STRATEGY, FocusTrap, HighContrastMode, HighContrastModeDetector, INPUT_MODALITY_DETECTOR_DEFAULT_OPTIONS, INPUT_MODALITY_DETECTOR_OPTIONS, InputModalityDetector, InteractivityChecker, LIVE_ANNOUNCER_DEFAULT_OPTIONS, LIVE_ANNOUNCER_ELEMENT_TOKEN, LiveAnnouncer, NOOP_TREE_KEY_MANAGER_FACTORY_PROVIDER, NoopTreeKeyManager, TREE_KEY_MANAGER, TreeKeyManager, TreeKeyManagerFactory, TreeKeyManagerItem, TreeKeyManagerOptions, TreeKeyManagerStrategy, _IdGenerator, addAriaReferencedId, getAriaReferenceIds, isFakeMousedownFromScreenReader, isFakeTouchstartFromScreenReader, removeAriaReferencedId };
+export type { AriaLivePoliteness, ConfigurableFocusTrapConfig, FocusTrapInertStrategy, InputModality, InputModalityDetectorOptions, LiveAnnouncerDefaultOptions, LiveAnnouncerMessage, RegisteredMessage };

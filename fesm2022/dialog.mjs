@@ -1,10 +1,11 @@
 import * as i0 from '@angular/core';
 import { inject, ElementRef, NgZone, Renderer2, ChangeDetectorRef, Injector, DOCUMENT, afterNextRender, ViewChild, ChangeDetectionStrategy, ViewEncapsulation, Component, InjectionToken, TemplateRef, signal, EventEmitter, Service, NgModule } from '@angular/core';
 import { Subject, defer } from 'rxjs';
-import { BasePortalOutlet, CdkPortalOutlet, ComponentPortal, TemplatePortal, PortalModule } from './portal.mjs';
-export { CdkPortal as ɵɵCdkPortal } from './portal.mjs';
-import { FocusTrapFactory, InteractivityChecker, A11yModule } from './_a11y-module-chunk.mjs';
+import { BasePortalOutlet, ComponentPortal, TemplatePortal } from './_dom-portal-outlet-chunk.mjs';
+import { FocusTrapFactory, InteractivityChecker } from './_focus-trap-chunk.mjs';
 import { FocusMonitor } from './_focus-monitor-chunk.mjs';
+import { CdkPortalOutlet, PortalModule } from './portal.mjs';
+export { CdkPortal as ɵɵCdkPortal } from './portal.mjs';
 import { Platform } from './_platform-chunk.mjs';
 import { _getFocusedElementPierceShadowDom, _getShadowRoot } from './_shadow-dom-chunk.mjs';
 import { createBlockScrollStrategy, OverlayContainer, createOverlayRef, OverlayConfig, createGlobalPositionStrategy, OverlayRef, OverlayModule } from './_overlay-module-chunk.mjs';
@@ -14,21 +15,21 @@ import { hasModifierKey } from './keycodes.mjs';
 import { _IdGenerator } from './_id-generator-chunk.mjs';
 import { Directionality } from './_directionality-chunk.mjs';
 import './_style-loader-chunk.mjs';
-import './private.mjs';
-import './_breakpoints-observer-chunk.mjs';
-import './_array-chunk.mjs';
-import '@angular/platform-browser';
-import './observers.mjs';
-import './_element-chunk.mjs';
+import './_visually-hidden-chunk.mjs';
 import './_fake-event-detection-chunk.mjs';
 import './_passive-listeners-chunk.mjs';
+import './_element-chunk.mjs';
 import '@angular/common';
 import './_test-environment-chunk.mjs';
 import './_css-pixel-value-chunk.mjs';
-import './scrolling.mjs';
+import './_array-chunk.mjs';
+import './_virtual-scroll-viewport-chunk.mjs';
 import './_scrolling-chunk.mjs';
+import './scrolling.mjs';
+import './_number-property-chunk.mjs';
 import './_recycle-view-repeater-strategy-chunk.mjs';
 import './_data-source-chunk.mjs';
+import './_array-data-source-chunk.mjs';
 import './bidi.mjs';
 
 class DialogConfig {
@@ -698,7 +699,7 @@ class DialogModule {
     version: "22.4.0-next.0",
     ngImport: i0,
     type: DialogModule,
-    imports: [OverlayModule, PortalModule, A11yModule, CdkDialogContainer],
+    imports: [OverlayModule, PortalModule, CdkDialogContainer],
     exports: [PortalModule, CdkDialogContainer]
   });
   static ɵinj = i0.ɵɵngDeclareInjector({
@@ -707,7 +708,7 @@ class DialogModule {
     ngImport: i0,
     type: DialogModule,
     providers: [Dialog],
-    imports: [OverlayModule, PortalModule, A11yModule, PortalModule]
+    imports: [OverlayModule, PortalModule, PortalModule]
   });
 }
 i0.ɵɵngDeclareClassMetadata({
@@ -718,7 +719,7 @@ i0.ɵɵngDeclareClassMetadata({
   decorators: [{
     type: NgModule,
     args: [{
-      imports: [OverlayModule, PortalModule, A11yModule, CdkDialogContainer],
+      imports: [OverlayModule, PortalModule, CdkDialogContainer],
       exports: [PortalModule, CdkDialogContainer],
       providers: [Dialog]
     }]

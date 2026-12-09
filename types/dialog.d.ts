@@ -2,21 +2,20 @@ import * as i0 from '@angular/core';
 import { ViewContainerRef, Injector, StaticProvider, Type, Binding, OnDestroy, ElementRef, NgZone, ChangeDetectorRef, ComponentRef, EmbeddedViewRef, TemplateRef, InjectionToken } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { FocusOrigin } from './a11y.js';
-import { FocusTrapFactory, A11yModule } from './a11y.js';
-import { CdkPortalOutlet } from './_portal-directives-chunk.js';
+import { FocusTrapFactory } from './a11y.js';
 import { ComponentType } from './overlay.js';
-import { BasePortalOutlet, ComponentPortal, TemplatePortal, DomPortal, PortalModule } from './portal.js';
+import { BasePortalOutlet, ComponentPortal, TemplatePortal, DomPortal } from './portal.js';
+import { CdkPortalOutlet } from './_portal-directives-chunk.js';
+import { PortalModule } from './portal.js';
 export { CdkPortal as ɵɵCdkPortal } from './_portal-directives-chunk.js';
 import { Direction } from './bidi.js';
 import { PositionStrategy, ScrollStrategy, OverlayDisposeOnNavigation, OverlayRef, OverlayModule } from './overlay.js';
 import * as _angular_cdk_portal from '@angular/cdk/portal';
-import './observers.js';
-import './_number-property-chunk.js';
-import '@angular/platform-browser';
-import './_scrolling-module-chunk.js';
-import './_data-source-chunk.js';
-import '@angular/common';
 import './scrolling.js';
+import './_number-property-chunk.js';
+import './_data-source-chunk.js';
+import './_bidi-module-chunk.js';
+import '@angular/common';
 import './_platform-chunk.js';
 import './_style-loader-chunk.js';
 
@@ -402,7 +401,7 @@ declare class Dialog implements OnDestroy {
 
 declare class DialogModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<DialogModule, never>;
-    static ɵmod: i0.ɵɵNgModuleDeclaration<DialogModule, never, [typeof OverlayModule, typeof PortalModule, typeof A11yModule, typeof CdkDialogContainer], [typeof PortalModule, typeof CdkDialogContainer]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<DialogModule, never, [typeof OverlayModule, typeof PortalModule, typeof CdkDialogContainer], [typeof PortalModule, typeof CdkDialogContainer]>;
     static ɵinj: i0.ɵɵInjectorDeclaration<DialogModule>;
 }
 

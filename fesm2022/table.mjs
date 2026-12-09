@@ -3,7 +3,7 @@ import { InjectionToken, inject, ElementRef, TemplateRef, booleanAttribute, Dire
 import { Subject, BehaviorSubject, isObservable, of, combineLatest, animationFrameScheduler, asapScheduler } from 'rxjs';
 import { takeUntil, auditTime } from 'rxjs/operators';
 import { Directionality } from './_directionality-chunk.mjs';
-import { ViewportRuler, CDK_VIRTUAL_SCROLL_VIEWPORT, ScrollingModule } from './scrolling.mjs';
+import { ViewportRuler, CDK_VIRTUAL_SCROLL_VIEWPORT } from './_virtual-scroll-viewport-chunk.mjs';
 import { _DisposeViewRepeaterStrategy } from './_dispose-view-repeater-strategy-chunk.mjs';
 import { _RecycleViewRepeaterStrategy, _ViewRepeaterOperation } from './_recycle-view-repeater-strategy-chunk.mjs';
 import { Platform } from './_platform-chunk.mjs';
@@ -11,7 +11,6 @@ import { isDataSource } from './_data-source-chunk.mjs';
 export { DataSource } from './_data-source-chunk.mjs';
 import './_element-chunk.mjs';
 import './_scrolling-chunk.mjs';
-import './bidi.mjs';
 import '@angular/common';
 
 const CDK_TABLE = new InjectionToken('CDK_TABLE');
@@ -2583,15 +2582,14 @@ class CdkTableModule {
     version: "22.4.0-next.0",
     ngImport: i0,
     type: CdkTableModule,
-    imports: [ScrollingModule, CdkTable, CdkRowDef, CdkCellDef, CdkCellOutlet, CdkHeaderCellDef, CdkFooterCellDef, CdkColumnDef, CdkCell, CdkRow, CdkHeaderCell, CdkFooterCell, CdkHeaderRow, CdkHeaderRowDef, CdkFooterRow, CdkFooterRowDef, DataRowOutlet, HeaderRowOutlet, FooterRowOutlet, CdkTextColumn, CdkNoDataRow, CdkRecycleRows, NoDataRowOutlet],
+    imports: [CdkTable, CdkRowDef, CdkCellDef, CdkCellOutlet, CdkHeaderCellDef, CdkFooterCellDef, CdkColumnDef, CdkCell, CdkRow, CdkHeaderCell, CdkFooterCell, CdkHeaderRow, CdkHeaderRowDef, CdkFooterRow, CdkFooterRowDef, DataRowOutlet, HeaderRowOutlet, FooterRowOutlet, CdkTextColumn, CdkNoDataRow, CdkRecycleRows, NoDataRowOutlet],
     exports: [CdkTable, CdkRowDef, CdkCellDef, CdkCellOutlet, CdkHeaderCellDef, CdkFooterCellDef, CdkColumnDef, CdkCell, CdkRow, CdkHeaderCell, CdkFooterCell, CdkHeaderRow, CdkHeaderRowDef, CdkFooterRow, CdkFooterRowDef, DataRowOutlet, HeaderRowOutlet, FooterRowOutlet, CdkTextColumn, CdkNoDataRow, CdkRecycleRows, NoDataRowOutlet]
   });
   static ɵinj = i0.ɵɵngDeclareInjector({
     minVersion: "12.0.0",
     version: "22.4.0-next.0",
     ngImport: i0,
-    type: CdkTableModule,
-    imports: [ScrollingModule]
+    type: CdkTableModule
   });
 }
 i0.ɵɵngDeclareClassMetadata({
@@ -2603,7 +2601,7 @@ i0.ɵɵngDeclareClassMetadata({
     type: NgModule,
     args: [{
       exports: EXPORTED_DECLARATIONS,
-      imports: [ScrollingModule, ...EXPORTED_DECLARATIONS]
+      imports: EXPORTED_DECLARATIONS
     }]
   }]
 });

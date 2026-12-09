@@ -1,8 +1,9 @@
 import { OverlayContainer } from './_overlay-module-chunk.mjs';
 export { BlockScrollStrategy, CDK_CONNECTED_OVERLAY_DEFAULT_CONFIG, CdkConnectedOverlay, CdkOverlayOrigin, CloseScrollStrategy, ConnectedOverlayPositionChange, ConnectionPositionPair, FlexibleConnectedPositionStrategy, GlobalPositionStrategy, NoopScrollStrategy, OVERLAY_DEFAULT_CONFIG, Overlay, OverlayConfig, OverlayKeyboardDispatcher, OverlayModule, OverlayOutsideClickDispatcher, OverlayPositionBuilder, OverlayRef, RepositionScrollStrategy, STANDARD_DROPDOWN_ADJACENT_POSITIONS, STANDARD_DROPDOWN_BELOW_POSITIONS, ScrollStrategyOptions, ScrollingVisibility, createBlockScrollStrategy, createCloseScrollStrategy, createFlexibleConnectedPositionStrategy, createGlobalPositionStrategy, createNoopScrollStrategy, createOverlayRef, createRepositionScrollStrategy, validateHorizontalPosition, validateVerticalPosition } from './_overlay-module-chunk.mjs';
-export { CdkScrollable, ScrollDispatcher, ViewportRuler, CdkFixedSizeVirtualScroll as ɵɵCdkFixedSizeVirtualScroll, CdkScrollableModule as ɵɵCdkScrollableModule, CdkVirtualForOf as ɵɵCdkVirtualForOf, CdkVirtualScrollViewport as ɵɵCdkVirtualScrollViewport, CdkVirtualScrollableElement as ɵɵCdkVirtualScrollableElement, CdkVirtualScrollableWindow as ɵɵCdkVirtualScrollableWindow } from './scrolling.mjs';
+export { CdkScrollable, ScrollDispatcher, ViewportRuler, CdkVirtualScrollViewport as ɵɵCdkVirtualScrollViewport } from './_virtual-scroll-viewport-chunk.mjs';
 import * as i0 from '@angular/core';
 import { inject, RendererFactory2, Service } from '@angular/core';
+export { CdkFixedSizeVirtualScroll as ɵɵCdkFixedSizeVirtualScroll, CdkScrollableModule as ɵɵCdkScrollableModule, CdkVirtualForOf as ɵɵCdkVirtualForOf, CdkVirtualScrollableElement as ɵɵCdkVirtualScrollableElement, CdkVirtualScrollableWindow as ɵɵCdkVirtualScrollableWindow } from './scrolling.mjs';
 export { Dir as ɵɵDir } from './bidi.mjs';
 import '@angular/common';
 import './_platform-chunk.mjs';
@@ -16,12 +17,14 @@ import './_scrolling-chunk.mjs';
 import 'rxjs/operators';
 import './_id-generator-chunk.mjs';
 import './_directionality-chunk.mjs';
-import './portal.mjs';
+import './_dom-portal-outlet-chunk.mjs';
 import './_keycodes-chunk.mjs';
 import './keycodes.mjs';
 import './_element-chunk.mjs';
+import './_number-property-chunk.mjs';
 import './_recycle-view-repeater-strategy-chunk.mjs';
 import './_data-source-chunk.mjs';
+import './_array-data-source-chunk.mjs';
 
 class FullscreenOverlayContainer extends OverlayContainer {
   _renderer = inject(RendererFactory2).createRenderer(null, null);

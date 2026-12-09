@@ -1,18 +1,18 @@
 import { ScrollStrategy, OverlayRef, PositionStrategy, FlexibleConnectedPositionStrategyOrigin, FlexibleConnectedPositionStrategy, OverlayConfig, OverlayContainer } from './_overlay-module-chunk.js';
 export { CDK_CONNECTED_OVERLAY_DEFAULT_CONFIG, CdkConnectedOverlay, CdkConnectedOverlayConfig, CdkOverlayOrigin, ConnectedOverlayPositionChange, ConnectedPosition, ConnectionPositionPair, FlexibleOverlayPopoverLocation, HorizontalConnectionPos, OriginConnectionPosition, OverlayConnectionPosition, OverlayDisposeOnNavigation, OverlayKeyboardDispatcher, OverlayModule, OverlayOutsideClickDispatcher, OverlaySizeConfig, STANDARD_DROPDOWN_ADJACENT_POSITIONS, STANDARD_DROPDOWN_BELOW_POSITIONS, ScrollingVisibility, VerticalConnectionPos, ViewportMargin, createFlexibleConnectedPositionStrategy, validateHorizontalPosition, validateVerticalPosition } from './_overlay-module-chunk.js';
-import { ScrollDispatcher } from './_scrolling-module-chunk.js';
-export { CdkScrollable, CdkFixedSizeVirtualScroll as ɵɵCdkFixedSizeVirtualScroll, CdkScrollableModule as ɵɵCdkScrollableModule, CdkVirtualForOf as ɵɵCdkVirtualForOf, CdkVirtualScrollViewport as ɵɵCdkVirtualScrollViewport, CdkVirtualScrollableElement as ɵɵCdkVirtualScrollableElement, CdkVirtualScrollableWindow as ɵɵCdkVirtualScrollableWindow } from './_scrolling-module-chunk.js';
-import { ViewportRuler } from './scrolling.js';
+import { ScrollDispatcher, ViewportRuler } from './scrolling.js';
+export { CdkScrollable, CdkFixedSizeVirtualScroll as ɵɵCdkFixedSizeVirtualScroll, CdkScrollableModule as ɵɵCdkScrollableModule, CdkVirtualForOf as ɵɵCdkVirtualForOf, CdkVirtualScrollViewport as ɵɵCdkVirtualScrollViewport, CdkVirtualScrollableElement as ɵɵCdkVirtualScrollableElement, CdkVirtualScrollableWindow as ɵɵCdkVirtualScrollableWindow } from './scrolling.js';
 import * as i0 from '@angular/core';
 import { NgZone, Injector, InjectionToken, OnDestroy } from '@angular/core';
-export { ComponentType } from './_portal-directives-chunk.js';
+export { ComponentType } from './_portal-chunk.js';
 export { Dir as ɵɵDir } from './_bidi-module-chunk.js';
+import './_directionality-chunk.js';
 import '@angular/common';
 import 'rxjs';
 import './_platform-chunk.js';
 import './_style-loader-chunk.js';
-import './_data-source-chunk.js';
 import './_number-property-chunk.js';
+import './_data-source-chunk.js';
 
 /**
  * Config options for the RepositionScrollStrategy.

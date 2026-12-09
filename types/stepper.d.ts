@@ -4,7 +4,6 @@ import { NgForm, FormGroupDirective, AbstractControl } from '@angular/forms';
 import { Field } from '@angular/forms/signals';
 import { Subject } from 'rxjs';
 import { FocusableOption } from './a11y.js';
-import { BidiModule } from './bidi.js';
 import './_list-key-manager-chunk.js';
 import './_focus-monitor-chunk.js';
 
@@ -228,7 +227,7 @@ declare class CdkStepperPrevious {
 
 declare class CdkStepperModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<CdkStepperModule, never>;
-    static ɵmod: i0.ɵɵNgModuleDeclaration<CdkStepperModule, never, [typeof BidiModule, typeof CdkStep, typeof CdkStepper, typeof CdkStepHeader, typeof CdkStepLabel, typeof CdkStepperNext, typeof CdkStepperPrevious], [typeof CdkStep, typeof CdkStepper, typeof CdkStepHeader, typeof CdkStepLabel, typeof CdkStepperNext, typeof CdkStepperPrevious]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<CdkStepperModule, never, [typeof CdkStep, typeof CdkStepper, typeof CdkStepHeader, typeof CdkStepLabel, typeof CdkStepperNext, typeof CdkStepperPrevious], [typeof CdkStep, typeof CdkStepper, typeof CdkStepHeader, typeof CdkStepLabel, typeof CdkStepperNext, typeof CdkStepperPrevious]>;
     static ɵinj: i0.ɵɵInjectorDeclaration<CdkStepperModule>;
 }
 

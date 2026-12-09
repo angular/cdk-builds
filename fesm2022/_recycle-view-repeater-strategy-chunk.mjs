@@ -1,18 +1,3 @@
-import { isObservable, of } from 'rxjs';
-import { DataSource } from './_data-source-chunk.mjs';
-
-class ArrayDataSource extends DataSource {
-  _data;
-  constructor(_data) {
-    super();
-    this._data = _data;
-  }
-  connect() {
-    return isObservable(this._data) ? this._data : of(this._data);
-  }
-  disconnect() {}
-}
-
 var _ViewRepeaterOperation;
 (function (_ViewRepeaterOperation) {
   _ViewRepeaterOperation[_ViewRepeaterOperation["REPLACED"] = 0] = "REPLACED";
@@ -94,5 +79,5 @@ class _RecycleViewRepeaterStrategy {
   }
 }
 
-export { ArrayDataSource, _RecycleViewRepeaterStrategy, _ViewRepeaterOperation };
+export { _RecycleViewRepeaterStrategy, _ViewRepeaterOperation };
 //# sourceMappingURL=_recycle-view-repeater-strategy-chunk.mjs.map
