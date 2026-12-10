@@ -2,7 +2,8 @@ import * as i0 from '@angular/core';
 import { inject, ElementRef, EventEmitter, booleanAttribute, NgZone, Service, Input, Output, Directive, NgModule } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { debounceTime, map, filter } from 'rxjs/operators';
-import { coerceNumberProperty, coerceElement } from './_element-chunk.mjs';
+import { coerceNumberProperty } from './_number-property-chunk.mjs';
+import { coerceElement } from './_element-chunk.mjs';
 
 function shouldIgnoreRecord(record) {
   if (record.type === 'characterData' && record.target instanceof Comment) {

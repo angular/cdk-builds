@@ -5,17 +5,20 @@ import { _CdkPrivateStyleLoader } from './_style-loader-chunk.mjs';
 import { takeUntil, map, take, tap, switchMap, startWith } from 'rxjs/operators';
 import { _getEventTarget, _getShadowRoot } from './_shadow-dom-chunk.mjs';
 import { isFakeTouchstartFromScreenReader, isFakeMousedownFromScreenReader } from './_fake-event-detection-chunk.mjs';
-import { coerceElement, coerceNumberProperty } from './_element-chunk.mjs';
-import { ViewportRuler, ScrollDispatcher, CdkScrollableModule } from './scrolling.mjs';
-export { CdkScrollable as ɵɵCdkScrollable } from './scrolling.mjs';
+import { coerceElement } from './_element-chunk.mjs';
+import { ViewportRuler, ScrollDispatcher } from './_virtual-scroll-viewport-chunk.mjs';
+export { CdkScrollable as ɵɵCdkScrollable } from './_virtual-scroll-viewport-chunk.mjs';
 import { Directionality } from './_directionality-chunk.mjs';
+import { coerceNumberProperty } from './_number-property-chunk.mjs';
 import { _IdGenerator } from './_id-generator-chunk.mjs';
 import { coerceArray } from './_array-chunk.mjs';
+import { CdkScrollableModule } from './scrolling.mjs';
 import './_platform-chunk.mjs';
 import '@angular/common';
 import './_scrolling-chunk.mjs';
 import './_recycle-view-repeater-strategy-chunk.mjs';
 import './_data-source-chunk.mjs';
+import './_array-data-source-chunk.mjs';
 import './bidi.mjs';
 
 function deepCloneNode(node) {

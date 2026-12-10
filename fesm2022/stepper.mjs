@@ -9,7 +9,6 @@ import { FocusKeyManager } from './_focus-key-manager-chunk.mjs';
 import { hasModifierKey } from './keycodes.mjs';
 import { SPACE, ENTER } from './_keycodes-chunk.mjs';
 import { _getFocusedElementPierceShadowDom } from './_shadow-dom-chunk.mjs';
-import { BidiModule } from './bidi.mjs';
 import './_list-key-manager-chunk.mjs';
 import './_typeahead-chunk.mjs';
 
@@ -786,15 +785,14 @@ class CdkStepperModule {
     version: "22.3.2",
     ngImport: i0,
     type: CdkStepperModule,
-    imports: [BidiModule, CdkStep, CdkStepper, CdkStepHeader, CdkStepLabel, CdkStepperNext, CdkStepperPrevious],
+    imports: [CdkStep, CdkStepper, CdkStepHeader, CdkStepLabel, CdkStepperNext, CdkStepperPrevious],
     exports: [CdkStep, CdkStepper, CdkStepHeader, CdkStepLabel, CdkStepperNext, CdkStepperPrevious]
   });
   static ɵinj = i0.ɵɵngDeclareInjector({
     minVersion: "12.0.0",
     version: "22.3.2",
     ngImport: i0,
-    type: CdkStepperModule,
-    imports: [BidiModule]
+    type: CdkStepperModule
   });
 }
 i0.ɵɵngDeclareClassMetadata({
@@ -805,7 +803,7 @@ i0.ɵɵngDeclareClassMetadata({
   decorators: [{
     type: NgModule,
     args: [{
-      imports: [BidiModule, CdkStep, CdkStepper, CdkStepHeader, CdkStepLabel, CdkStepperNext, CdkStepperPrevious],
+      imports: [CdkStep, CdkStepper, CdkStepHeader, CdkStepLabel, CdkStepperNext, CdkStepperPrevious],
       exports: [CdkStep, CdkStepper, CdkStepHeader, CdkStepLabel, CdkStepperNext, CdkStepperPrevious]
     }]
   }]

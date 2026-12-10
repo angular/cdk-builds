@@ -1,45 +1,6 @@
 export { _CdkPrivateStyleLoader } from './_style-loader-chunk.mjs';
-import * as i0 from '@angular/core';
-import { ViewEncapsulation, Component, SecurityContext } from '@angular/core';
-
-class _VisuallyHiddenLoader {
-  static ɵfac = i0.ɵɵngDeclareFactory({
-    minVersion: "12.0.0",
-    version: "22.3.2",
-    ngImport: i0,
-    type: _VisuallyHiddenLoader,
-    deps: [],
-    target: i0.ɵɵFactoryTarget.Component
-  });
-  static ɵcmp = i0.ɵɵngDeclareComponent({
-    minVersion: "14.0.0",
-    version: "22.3.2",
-    type: _VisuallyHiddenLoader,
-    isStandalone: true,
-    selector: "ng-component",
-    exportAs: ["cdkVisuallyHidden"],
-    ngImport: i0,
-    template: '',
-    isInline: true,
-    styles: [".cdk-visually-hidden {\n  border: 0;\n  clip: rect(0 0 0 0);\n  height: 1px;\n  margin: -1px;\n  overflow: hidden;\n  padding: 0;\n  position: absolute;\n  width: 1px;\n  white-space: nowrap;\n  outline: 0;\n  -webkit-appearance: none;\n  -moz-appearance: none;\n  left: 0;\n}\n[dir=rtl] .cdk-visually-hidden {\n  left: auto;\n  right: 0;\n}\n"],
-    encapsulation: i0.ViewEncapsulation.None
-  });
-}
-i0.ɵɵngDeclareClassMetadata({
-  minVersion: "12.0.0",
-  version: "22.3.2",
-  ngImport: i0,
-  type: _VisuallyHiddenLoader,
-  decorators: [{
-    type: Component,
-    args: [{
-      exportAs: 'cdkVisuallyHidden',
-      encapsulation: ViewEncapsulation.None,
-      template: '',
-      styles: [".cdk-visually-hidden {\n  border: 0;\n  clip: rect(0 0 0 0);\n  height: 1px;\n  margin: -1px;\n  overflow: hidden;\n  padding: 0;\n  position: absolute;\n  width: 1px;\n  white-space: nowrap;\n  outline: 0;\n  -webkit-appearance: none;\n  -moz-appearance: none;\n  left: 0;\n}\n[dir=rtl] .cdk-visually-hidden {\n  left: auto;\n  right: 0;\n}\n"]
-    }]
-  }]
-});
+export { _VisuallyHiddenLoader } from './_visually-hidden-chunk.mjs';
+import { SecurityContext } from '@angular/core';
 
 let policy;
 function getPolicy() {
@@ -72,5 +33,5 @@ function _setInnerHtml(element, html, sanitizer) {
   element.innerHTML = trustedHTMLFromString(cleanHtml || '');
 }
 
-export { _VisuallyHiddenLoader, _setInnerHtml, trustedHTMLFromString };
+export { _setInnerHtml, trustedHTMLFromString };
 //# sourceMappingURL=private.mjs.map

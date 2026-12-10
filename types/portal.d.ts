@@ -1,6 +1,7 @@
-import { BasePortalOutlet, ComponentPortal, TemplatePortal, DomPortal } from './_portal-directives-chunk.js';
-export { CdkPortal, CdkPortalOutlet, CdkPortalOutletAttachedRef, ComponentType, Portal, PortalModule, PortalOutlet } from './_portal-directives-chunk.js';
+import { BasePortalOutlet, ComponentPortal, TemplatePortal, DomPortal } from './_portal-chunk.js';
+export { ComponentType, Portal, PortalOutlet } from './_portal-chunk.js';
 import { ApplicationRef, Injector, ComponentRef, EmbeddedViewRef } from '@angular/core';
+export { CdkPortal, CdkPortalOutlet, CdkPortalOutletAttachedRef, PortalModule } from './_portal-directives-chunk.js';
 
 /**
  * A PortalOutlet for attaching portals to an arbitrary DOM element outside of the Angular

@@ -8,15 +8,15 @@ import { _CdkPrivateStyleLoader } from './_style-loader-chunk.mjs';
 import { Subject, Subscription } from 'rxjs';
 import { coerceCssPixelValue } from './_css-pixel-value-chunk.mjs';
 import { coerceArray } from './_array-chunk.mjs';
-import { ViewportRuler, ScrollDispatcher, ScrollingModule } from './scrolling.mjs';
+import { ViewportRuler, ScrollDispatcher } from './_virtual-scroll-viewport-chunk.mjs';
 import { supportsScrollBehavior } from './_scrolling-chunk.mjs';
 import { filter, takeWhile } from 'rxjs/operators';
 import { _IdGenerator } from './_id-generator-chunk.mjs';
 import { Directionality } from './_directionality-chunk.mjs';
-import { DomPortalOutlet, TemplatePortal, PortalModule } from './portal.mjs';
+import { DomPortalOutlet, TemplatePortal } from './_dom-portal-outlet-chunk.mjs';
 import { ESCAPE } from './_keycodes-chunk.mjs';
 import { hasModifierKey } from './keycodes.mjs';
-import { BidiModule } from './bidi.mjs';
+import { ScrollingModule } from './scrolling.mjs';
 
 const scrollBehaviorSupported = supportsScrollBehavior();
 function createBlockScrollStrategy(injector) {
@@ -2675,7 +2675,7 @@ class OverlayModule {
     version: "22.3.2",
     ngImport: i0,
     type: OverlayModule,
-    imports: [BidiModule, PortalModule, ScrollingModule, CdkConnectedOverlay, CdkOverlayOrigin],
+    imports: [ScrollingModule, CdkConnectedOverlay, CdkOverlayOrigin],
     exports: [CdkConnectedOverlay, CdkOverlayOrigin, ScrollingModule]
   });
   static ɵinj = i0.ɵɵngDeclareInjector({
@@ -2684,7 +2684,7 @@ class OverlayModule {
     ngImport: i0,
     type: OverlayModule,
     providers: [Overlay],
-    imports: [BidiModule, PortalModule, ScrollingModule, ScrollingModule]
+    imports: [ScrollingModule, ScrollingModule]
   });
 }
 i0.ɵɵngDeclareClassMetadata({
@@ -2695,7 +2695,7 @@ i0.ɵɵngDeclareClassMetadata({
   decorators: [{
     type: NgModule,
     args: [{
-      imports: [BidiModule, PortalModule, ScrollingModule, CdkConnectedOverlay, CdkOverlayOrigin],
+      imports: [ScrollingModule, CdkConnectedOverlay, CdkOverlayOrigin],
       exports: [CdkConnectedOverlay, CdkOverlayOrigin, ScrollingModule],
       providers: [Overlay]
     }]

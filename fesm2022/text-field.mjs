@@ -3,8 +3,9 @@ import { ViewEncapsulation, Component, inject, NgZone, RendererFactory2, Element
 import { EMPTY, Subject } from 'rxjs';
 import { Platform } from './_platform-chunk.mjs';
 import { _CdkPrivateStyleLoader } from './_style-loader-chunk.mjs';
-import { coerceElement, coerceNumberProperty } from './_element-chunk.mjs';
+import { coerceElement } from './_element-chunk.mjs';
 import { auditTime } from 'rxjs/operators';
+import { coerceNumberProperty } from './_number-property-chunk.mjs';
 import '@angular/common';
 
 class _CdkTextFieldStyleLoader {

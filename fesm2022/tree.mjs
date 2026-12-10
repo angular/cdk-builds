@@ -1028,6 +1028,7 @@ class CdkTreeNode {
     if (CdkTreeNode.mostRecentTreeNode === this) {
       CdkTreeNode.mostRecentTreeNode = null;
     }
+    this._tree._unregisterNode(this);
     this._dataChanges.complete();
     this._destroyed.next();
     this._destroyed.complete();
