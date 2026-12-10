@@ -191,7 +191,7 @@ class AriaDescriber {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: AriaDescriber,
     deps: [],
@@ -199,14 +199,14 @@ class AriaDescriber {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: AriaDescriber
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: AriaDescriber,
   decorators: [{
@@ -335,7 +335,7 @@ class FocusTrapManager {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: FocusTrapManager,
     deps: [],
@@ -343,14 +343,14 @@ class FocusTrapManager {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: FocusTrapManager
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: FocusTrapManager,
   decorators: [{
@@ -378,7 +378,7 @@ class ConfigurableFocusTrapFactory {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: ConfigurableFocusTrapFactory,
     deps: [],
@@ -386,14 +386,14 @@ class ConfigurableFocusTrapFactory {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: ConfigurableFocusTrapFactory
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: ConfigurableFocusTrapFactory,
   decorators: [{
@@ -508,7 +508,7 @@ class LiveAnnouncer {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: LiveAnnouncer,
     deps: [],
@@ -516,14 +516,14 @@ class LiveAnnouncer {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: LiveAnnouncer
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: LiveAnnouncer,
   decorators: [{
@@ -570,7 +570,7 @@ class CdkAriaLive {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: CdkAriaLive,
     deps: [],
@@ -578,7 +578,7 @@ class CdkAriaLive {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "14.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     type: CdkAriaLive,
     isStandalone: true,
     selector: "[cdkAriaLive]",
@@ -592,7 +592,7 @@ class CdkAriaLive {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: CdkAriaLive,
   decorators: [{
@@ -678,7 +678,7 @@ class HighContrastModeDetector {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: HighContrastModeDetector,
     deps: [],
@@ -686,14 +686,14 @@ class HighContrastModeDetector {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: HighContrastModeDetector
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: HighContrastModeDetector,
   decorators: [{
@@ -708,7 +708,7 @@ class A11yModule {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: A11yModule,
     deps: [],
@@ -716,7 +716,7 @@ class A11yModule {
   });
   static ɵmod = i0.ɵɵngDeclareNgModule({
     minVersion: "14.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: A11yModule,
     imports: [CdkAriaLive, CdkTrapFocus, CdkMonitorFocus],
@@ -724,14 +724,14 @@ class A11yModule {
   });
   static ɵinj = i0.ɵɵngDeclareInjector({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: A11yModule
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: A11yModule,
   decorators: [{

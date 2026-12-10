@@ -81,7 +81,7 @@ class ScrollDispatcher {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: ScrollDispatcher,
     deps: [],
@@ -89,14 +89,14 @@ class ScrollDispatcher {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: ScrollDispatcher
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: ScrollDispatcher,
   decorators: [{
@@ -212,7 +212,7 @@ class CdkScrollable {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: CdkScrollable,
     deps: [],
@@ -220,7 +220,7 @@ class CdkScrollable {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "14.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     type: CdkScrollable,
     isStandalone: true,
     selector: "[cdk-scrollable], [cdkScrollable]",
@@ -229,7 +229,7 @@ class CdkScrollable {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: CdkScrollable,
   decorators: [{
@@ -326,7 +326,7 @@ class ViewportRuler {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: ViewportRuler,
     deps: [],
@@ -334,14 +334,14 @@ class ViewportRuler {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: ViewportRuler
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: ViewportRuler,
   decorators: [{
@@ -358,7 +358,7 @@ class CdkVirtualScrollable extends CdkScrollable {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: CdkVirtualScrollable,
     deps: null,
@@ -366,7 +366,7 @@ class CdkVirtualScrollable extends CdkScrollable {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "14.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     type: CdkVirtualScrollable,
     isStandalone: true,
     usesInheritance: true,
@@ -375,7 +375,7 @@ class CdkVirtualScrollable extends CdkScrollable {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: CdkVirtualScrollable,
   decorators: [{
@@ -666,7 +666,7 @@ class CdkVirtualScrollViewport extends CdkVirtualScrollable {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: CdkVirtualScrollViewport,
     deps: [],
@@ -674,7 +674,7 @@ class CdkVirtualScrollViewport extends CdkVirtualScrollable {
   });
   static ɵcmp = i0.ɵɵngDeclareComponent({
     minVersion: "16.1.0",
-    version: "22.3.2",
+    version: "22.3.3",
     type: CdkVirtualScrollViewport,
     isStandalone: true,
     selector: "cdk-virtual-scroll-viewport",
@@ -717,7 +717,7 @@ class CdkVirtualScrollViewport extends CdkVirtualScrollable {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: CdkVirtualScrollViewport,
   decorators: [{

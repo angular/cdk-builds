@@ -63,7 +63,7 @@ class InteractivityChecker {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: InteractivityChecker,
     deps: [],
@@ -71,14 +71,14 @@ class InteractivityChecker {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: InteractivityChecker
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: InteractivityChecker,
   decorators: [{
@@ -346,7 +346,7 @@ class FocusTrapFactory {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: FocusTrapFactory,
     deps: [],
@@ -354,14 +354,14 @@ class FocusTrapFactory {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: FocusTrapFactory
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: FocusTrapFactory,
   decorators: [{
@@ -419,7 +419,7 @@ class CdkTrapFocus {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2",
+    version: "22.3.3",
     ngImport: i0,
     type: CdkTrapFocus,
     deps: [],
@@ -427,7 +427,7 @@ class CdkTrapFocus {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "16.1.0",
-    version: "22.3.2",
+    version: "22.3.3",
     type: CdkTrapFocus,
     isStandalone: true,
     selector: "[cdkTrapFocus]",
@@ -442,7 +442,7 @@ class CdkTrapFocus {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2",
+  version: "22.3.3",
   ngImport: i0,
   type: CdkTrapFocus,
   decorators: [{
