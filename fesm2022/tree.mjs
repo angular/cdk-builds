@@ -859,7 +859,7 @@ class CdkTree {
     }],
     exportAs: ["cdkTree"],
     ngImport: i0,
-    template: `<ng-container cdkTreeNodeOutlet></ng-container>`,
+    template: `<ng-container cdkTreeNodeOutlet />`,
     isInline: true,
     dependencies: [{
       kind: "directive",
@@ -880,7 +880,7 @@ i0.ɵɵngDeclareClassMetadata({
     args: [{
       selector: 'cdk-tree',
       exportAs: 'cdkTree',
-      template: `<ng-container cdkTreeNodeOutlet></ng-container>`,
+      template: `<ng-container cdkTreeNodeOutlet />`,
       host: {
         'class': 'cdk-tree',
         'role': 'tree',
