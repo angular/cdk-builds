@@ -1,6 +1,6 @@
 import { Version } from '@angular/core';
 
-const VERSION = new Version('22.3.3+sha-522f661');
+const VERSION = new Version('22.3.3+sha-b0a5107');
 
 export { VERSION };
 //# sourceMappingURL=cdk.mjs.map
