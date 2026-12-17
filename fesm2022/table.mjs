@@ -1592,6 +1592,7 @@ class CdkTable {
     this._renderRows = this._getAllRenderRows();
     const changes = this._dataDiffer.diff(this._renderRows);
     if (!changes) {
+      this._updateAriaRowAttributes();
       this._updateNoDataRow();
       this.contentChanged.next();
       return;
@@ -1618,6 +1619,7 @@ class CdkTable {
       }
     });
     this._updateRowIndexContext();
+    this._updateAriaRowAttributes();
     this._updateNoDataRow();
     this.contentChanged.next();
     this.updateStickyColumnStyles();
@@ -1889,6 +1891,7 @@ class CdkTable {
       this._headerRowOutlet.viewContainer.clear();
     }
     this._headerRowDefs.forEach((def, i) => this._renderRow(this._headerRowOutlet, def, i));
+    this._updateAriaRowAttributes();
     this.updateStickyHeaderRowStyles();
   }
   _forceRenderFooterRows() {
@@ -1896,6 +1899,7 @@ class CdkTable {
       this._footerRowOutlet.viewContainer.clear();
     }
     this._footerRowDefs.forEach((def, i) => this._renderRow(this._footerRowOutlet, def, i));
+    this._updateAriaRowAttributes();
     this.updateStickyFooterRowStyles();
   }
   _addStickyColumnStyles(rows, rowDef) {
@@ -1977,6 +1981,22 @@ class CdkTable {
         context.index = this._renderRows[renderIndex].dataIndex;
       }
     }
+  }
+  _updateAriaRowAttributes() {
+    if (!this._virtualScrollEnabled()) {
+      return;
+    }
+    const headerRows = this._getRenderedRows(this._headerRowOutlet);
+    const dataRows = this._getRenderedRows(this._rowOutlet);
+    const footerRows = this._getRenderedRows(this._footerRowOutlet);
+    const dataLength = Array.isArray(this._data) ? this._data.length : 0;
+    const rowsPerDataObject = this.multiTemplateDataRows ? this._rowDefs.length : 1;
+    const totalDataRows = dataLength * rowsPerDataObject;
+    const firstDataRowIndex = headerRows.length + (this._renderedRange?.start ?? 0) * rowsPerDataObject + 1;
+    this._elementRef.nativeElement.setAttribute('aria-rowcount', `${headerRows.length + totalDataRows + footerRows.length}`);
+    headerRows.forEach((row, i) => row.setAttribute('aria-rowindex', `${i + 1}`));
+    dataRows.forEach((row, i) => row.setAttribute('aria-rowindex', `${firstDataRowIndex + i}`));
+    footerRows.forEach((row, i) => row.setAttribute('aria-rowindex', `${headerRows.length + totalDataRows + i + 1}`));
   }
   _getCellTemplates(rowDef) {
     if (!rowDef || !rowDef.columns) {

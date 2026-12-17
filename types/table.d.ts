@@ -821,6 +821,13 @@ declare class CdkTable<T> implements AfterContentInit, AfterContentChecked, Coll
      * e.g. first/last/even/odd.
      */
     private _updateRowIndexContext;
+    /**
+     * Sets `aria-rowcount` on the table and `aria-rowindex` on each rendered row when virtual
+     * scrolling is enabled. Only part of the data is in the DOM at a time, so without these
+     * assistive technology reports the number and position of the rendered rows instead of the
+     * rows in the whole table.
+     */
+    private _updateAriaRowAttributes;
     /** Gets the column definitions for the provided row def. */
     private _getCellTemplates;
     /**
