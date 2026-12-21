@@ -226,18 +226,17 @@ class DomPortalOutlet extends BasePortalOutlet {
   }
   attachDomPortal = portal => {
     const element = portal.element;
-    if (!element.parentNode && (typeof ngDevMode === 'undefined' || ngDevMode)) {
-      throw Error('DOM portal content must be attached to a parent node.');
+    if (element.parentNode) {
+      const anchorNode = this.outletElement.ownerDocument.createComment('dom-portal');
+      element.parentNode.insertBefore(anchorNode, element);
+      super.setDisposeFn(() => {
+        if (anchorNode.parentNode) {
+          anchorNode.parentNode.replaceChild(element, anchorNode);
+        }
+      });
     }
-    const anchorNode = this.outletElement.ownerDocument.createComment('dom-portal');
-    element.parentNode.insertBefore(anchorNode, element);
     this.outletElement.appendChild(element);
     this._attachedPortal = portal;
-    super.setDisposeFn(() => {
-      if (anchorNode.parentNode) {
-        anchorNode.parentNode.replaceChild(element, anchorNode);
-      }
-    });
   };
   dispose() {
     super.dispose();
