@@ -230,9 +230,7 @@ class DomPortalOutlet extends BasePortalOutlet {
       const anchorNode = this.outletElement.ownerDocument.createComment('dom-portal');
       element.parentNode.insertBefore(anchorNode, element);
       super.setDisposeFn(() => {
-        if (anchorNode.parentNode) {
-          anchorNode.parentNode.replaceChild(element, anchorNode);
-        }
+        anchorNode.parentNode?.replaceChild(element, anchorNode);
       });
     }
     this.outletElement.appendChild(element);
