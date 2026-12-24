@@ -1607,7 +1607,7 @@ class SingleAxisSortStrategy {
     this._itemPositions.forEach(({
       drag
     }) => {
-      if (this._dragDropRegistry.isDragging(drag)) {
+      if (drag.isDragging()) {
         drag._sortFromLastPointerPosition();
       }
     });
@@ -1802,7 +1802,7 @@ class MixedSortStrategy {
   }
   updateOnScroll() {
     this._activeItems.forEach(item => {
-      if (this._dragDropRegistry.isDragging(item)) {
+      if (item.isDragging()) {
         item._sortFromLastPointerPosition();
       }
     });
