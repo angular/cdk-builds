@@ -26,7 +26,9 @@ class PendingCopy {
         textarea.setSelectionRange(0, textarea.value.length);
         successful = this._document.execCommand('copy');
         if (currentFocus) {
-          currentFocus.focus();
+          currentFocus.focus({
+            preventScroll: true
+          });
         }
       }
     } catch {}
