@@ -198,6 +198,8 @@ class CdkTextareaAutosize {
   _minRows;
   _maxRows;
   _enabled = true;
+  _previousHeight;
+  heightChanged = new EventEmitter();
   _previousMinRows = -1;
   _textareaElement;
   get minRows() {
@@ -357,6 +359,10 @@ class CdkTextareaAutosize {
     const scrollHeight = this._measureScrollHeight();
     const height = Math.max(scrollHeight, this._cachedPlaceholderHeight || 0);
     textarea.style.height = `${height}px`;
+    if (height !== this._previousHeight) {
+      this._previousHeight = height;
+      this.heightChanged.emit(height);
+    }
     this._ngZone.runOutsideAngular(() => {
       if (typeof requestAnimationFrame !== 'undefined') {
         requestAnimationFrame(() => this._scrollToCaretPosition(textarea));
@@ -402,6 +408,9 @@ class CdkTextareaAutosize {
       enabled: ["cdkTextareaAutosize", "enabled", booleanAttribute],
       placeholder: "placeholder"
     },
+    outputs: {
+      heightChanged: "cdkAutosizeHeightChanged"
+    },
     host: {
       attributes: {
         "rows": "1"
@@ -434,6 +443,10 @@ i0.ɵɵngDeclareClassMetadata({
   }],
   ctorParameters: () => [],
   propDecorators: {
+    heightChanged: [{
+      type: Output,
+      args: ['cdkAutosizeHeightChanged']
+    }],
     minRows: [{
       type: Input,
       args: ['cdkAutosizeMinRows']

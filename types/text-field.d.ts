@@ -74,6 +74,9 @@ declare class CdkTextareaAutosize implements AfterViewInit, DoCheck, OnDestroy {
     private _minRows;
     private _maxRows;
     private _enabled;
+    private _previousHeight?;
+    /** Emits the new height in pixels whenever the textarea height changes. */
+    readonly heightChanged: EventEmitter<number>;
     /**
      * Value of minRows as of last resize. If the minRows has decreased, the
      * height of the textarea needs to be recomputed to reflect the new minimum. The maxHeight
@@ -138,7 +141,7 @@ declare class CdkTextareaAutosize implements AfterViewInit, DoCheck, OnDestroy {
      */
     private _scrollToCaretPosition;
     static ɵfac: i0.ɵɵFactoryDeclaration<CdkTextareaAutosize, never>;
-    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkTextareaAutosize, "textarea[cdkTextareaAutosize]", ["cdkTextareaAutosize"], { "minRows": { "alias": "cdkAutosizeMinRows"; "required": false; }; "maxRows": { "alias": "cdkAutosizeMaxRows"; "required": false; }; "enabled": { "alias": "cdkTextareaAutosize"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkTextareaAutosize, "textarea[cdkTextareaAutosize]", ["cdkTextareaAutosize"], { "minRows": { "alias": "cdkAutosizeMinRows"; "required": false; }; "maxRows": { "alias": "cdkAutosizeMaxRows"; "required": false; }; "enabled": { "alias": "cdkTextareaAutosize"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; }, { "heightChanged": "cdkAutosizeHeightChanged"; }, never, never, true, never>;
     static ngAcceptInputType_enabled: unknown;
 }
 
