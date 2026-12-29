@@ -1554,7 +1554,7 @@ class SingleAxisSortStrategy {
     if (newPositionReference === item) {
       newPositionReference = activeDraggables[newIndex + 1];
     }
-    if (!newPositionReference && (newIndex == null || newIndex === -1 || newIndex < activeDraggables.length - 1) && this._shouldEnterAsFirstChild(pointerX, pointerY)) {
+    if (!newPositionReference && (newIndex == null || newIndex === -1 || newIndex < activeDraggables.length - 1) && this._shouldEnterAsFirstChild(pointerX, pointerY) && this._sortPredicate(0, item)) {
       newPositionReference = activeDraggables[0];
     }
     if (newPositionReference && !this._dragDropRegistry.isDragging(newPositionReference)) {
@@ -1756,6 +1756,9 @@ class MixedSortStrategy {
     let enterIndex = index == null || index < 0 ? this._getItemIndexFromPointerPosition(item, pointerX, pointerY) : index;
     if (enterIndex === -1) {
       enterIndex = this._getClosestItemIndexToPointer(item, pointerX, pointerY);
+      if (enterIndex > -1 && !this._sortPredicate(enterIndex, item)) {
+        enterIndex = -1;
+      }
     }
     const targetItem = this._activeItems[enterIndex];
     if (targetItem && !this._dragDropRegistry.isDragging(targetItem)) {

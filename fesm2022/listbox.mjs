@@ -476,7 +476,8 @@ class CdkListbox {
     const previousActiveIndex = this.listKeyManager.activeItemIndex;
     const ctrlKeys = ['ctrlKey', 'metaKey'];
     if (this.multiple && keyCode === A && hasModifierKey(event, ...ctrlKeys)) {
-      this.triggerRange(null, 0, this.options.length - 1, this.options.length !== this.value.length);
+      const hasDeselectedOptions = this.options.some(option => !option.disabled && !option.isSelected());
+      this.triggerRange(null, 0, this.options.length - 1, hasDeselectedOptions);
       event.preventDefault();
       return;
     }
